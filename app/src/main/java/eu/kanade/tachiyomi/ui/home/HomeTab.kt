@@ -54,7 +54,9 @@ data object HomeTab : Tab {
 
         LaunchedEffect(Unit) {
             viewModel.refreshHero()
-            viewModel.refreshGenreSamples()
+            if (hero.items.isNotEmpty() && genreSamples.isEmpty()) {
+                viewModel.refreshGenreSamples()
+            }
         }
 
         HomeScreen(

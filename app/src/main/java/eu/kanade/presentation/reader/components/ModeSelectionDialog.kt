@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -19,8 +21,8 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.reader.appbars.rememberVmhLectorPalette
 import eu.kanade.presentation.theme.TachiyomiPreviewTheme
-import mihon.icons.custommaterialsymbols.CustomMaterialSymbols
-import mihon.icons.custommaterialsymbols.rounded.Check
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Check
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.SettingsItemsPaddings
 import tachiyomi.presentation.core.components.material.padding
@@ -36,6 +38,8 @@ fun ModeSelectionDialog(
     Box(modifier = Modifier.padding(vertical = 16.dp)) {
         Column {
             content()
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             Row(
                 modifier = Modifier.padding(
@@ -62,8 +66,9 @@ fun ModeSelectionDialog(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            imageVector = CustomMaterialSymbols.Rounded.Check,
+                            imageVector = MaterialSymbols.Rounded.Check,
                             contentDescription = null,
+                            modifier = Modifier.size(18.dp),
                         )
                         Text(text = stringResource(MR.strings.action_apply))
                     }

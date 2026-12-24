@@ -4,6 +4,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -16,6 +17,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -31,6 +33,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEachIndexed
@@ -74,17 +78,27 @@ fun VmhTabbedDialog(
         val scope = rememberCoroutineScope()
 
         Column {
+            val distributeEvenly = tabTitles.size <= 3
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(
                     modifier = Modifier
                         .weight(1f)
-                        .horizontalScroll(rememberScrollState()),
+                        .then(if (distributeEvenly) Modifier else Modifier.horizontalScroll(rememberScrollState())),
+                    horizontalArrangement = if (distributeEvenly) Arrangement.spacedBy(2.dp) else Arrangement.Start,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     tabTitles.fastForEachIndexed { index, tab ->
                         VmhTab(
+                            modifier = if (distributeEvenly) {
+                                Modifier.weight(tab.length.coerceIn(10, 14).toFloat())
+                            } else {
+                                Modifier
+                            },
                             title = tab,
                             selected = pagerState.currentPage == index,
                             accent = palette.acento,
@@ -97,6 +111,8 @@ fun VmhTabbedDialog(
 
                 tabOverflowMenuContent?.let { VmhMoreMenu(it) }
             }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
             HorizontalPager(
                 modifier = Modifier.animateContentSize(),
@@ -128,7 +144,8 @@ private fun VmhTab(
         modifier = modifier
             .clip(RoundedCornerShape(4.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 10.dp),
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
@@ -139,13 +156,17 @@ private fun VmhTab(
         )
         Text(
             text = title.uppercase(),
-            modifier = Modifier.padding(start = 6.dp, end = 4.dp),
+            modifier = Modifier.padding(start = 5.dp, end = 2.dp),
             style = MaterialTheme.typography.labelMedium.copy(
                 color = colorTexto,
+                fontSize = 10.sp,
+                lineHeight = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.8.sp,
+                letterSpacing = 0.sp,
             ),
-            maxLines = 1,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

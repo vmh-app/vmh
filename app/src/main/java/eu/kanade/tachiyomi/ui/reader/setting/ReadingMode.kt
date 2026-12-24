@@ -12,13 +12,13 @@ import eu.kanade.tachiyomi.ui.reader.viewer.webgpu.WebGpuViewer
 import eu.kanade.tachiyomi.ui.reader.viewer.webgpu.WebGpuViewerContinuous
 import eu.kanade.tachiyomi.ui.reader.viewer.webtoon.WebtoonViewer
 import mihon.app.di.appGraph
-import mihon.icons.custommaterialsymbols.CustomMaterialSymbols
-import mihon.icons.custommaterialsymbols.rounded.ModeDefault
-import mihon.icons.custommaterialsymbols.rounded.ReaderLeftToRight
-import mihon.icons.custommaterialsymbols.rounded.ReaderLongStrip
-import mihon.icons.custommaterialsymbols.rounded.ReaderLongStripGaps
-import mihon.icons.custommaterialsymbols.rounded.ReaderRightToLeft
-import mihon.icons.custommaterialsymbols.rounded.ReaderVertical
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.automirroredrounded.ArrowBack
+import mihon.icons.materialsymbols.automirroredrounded.ArrowForward
+import mihon.icons.materialsymbols.automirroredrounded.ChromeReaderMode
+import mihon.icons.materialsymbols.automirroredroundedfilled.ViewList
+import mihon.icons.materialsymbols.rounded.ArrowDownward
+import mihon.icons.materialsymbols.rounded.Book
 import tachiyomi.i18n.MR
 
 enum class ReadingMode(
@@ -28,38 +28,38 @@ enum class ReadingMode(
     val direction: Direction? = null,
     val type: ViewerType? = null,
 ) {
-    DEFAULT(MR.strings.label_default, CustomMaterialSymbols.Rounded.ModeDefault, 0x00000000),
+    DEFAULT(MR.strings.label_default, MaterialSymbols.AutoMirroredRounded.ChromeReaderMode, 0x00000000),
     LEFT_TO_RIGHT(
         MR.strings.left_to_right_viewer,
-        CustomMaterialSymbols.Rounded.ReaderLeftToRight,
+        MaterialSymbols.AutoMirroredRounded.ArrowForward,
         0x00000001,
         Direction.Horizontal,
         ViewerType.Pager,
     ),
     RIGHT_TO_LEFT(
         MR.strings.right_to_left_viewer,
-        CustomMaterialSymbols.Rounded.ReaderRightToLeft,
+        MaterialSymbols.AutoMirroredRounded.ArrowBack,
         0x00000002,
         Direction.Horizontal,
         ViewerType.Pager,
     ),
     VERTICAL(
         MR.strings.vertical_viewer,
-        CustomMaterialSymbols.Rounded.ReaderVertical,
+        MaterialSymbols.Rounded.ArrowDownward,
         0x00000003,
         Direction.Vertical,
         ViewerType.Pager,
     ),
     WEBTOON(
         MR.strings.webtoon_viewer,
-        CustomMaterialSymbols.Rounded.ReaderLongStrip,
+        MaterialSymbols.Rounded.Book,
         0x00000004,
         Direction.Vertical,
         ViewerType.Webtoon,
     ),
     CONTINUOUS_VERTICAL(
         MR.strings.vertical_plus_viewer,
-        CustomMaterialSymbols.Rounded.ReaderLongStripGaps,
+        MaterialSymbols.AutoMirroredRoundedFilled.ViewList,
         0x00000005,
         Direction.Vertical,
         ViewerType.Webtoon,

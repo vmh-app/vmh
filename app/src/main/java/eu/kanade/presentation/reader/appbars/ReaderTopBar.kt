@@ -31,11 +31,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import mihon.icons.custommaterialsymbols.CustomMaterialSymbols
-import mihon.icons.custommaterialsymbols.rounded.Back
-import mihon.icons.custommaterialsymbols.rounded.Bookmark
-import mihon.icons.custommaterialsymbols.rounded.BookmarkFilled
-import mihon.icons.custommaterialsymbols.rounded.MoreVert
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.automirroredrounded.ArrowBack
+import mihon.icons.materialsymbols.rounded.Bookmark
+import mihon.icons.materialsymbols.rounded.MoreVert
+import mihon.icons.materialsymbols.roundedfilled.Bookmark
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 import java.util.Locale
@@ -107,7 +107,7 @@ fun ReaderTopBar(
                 modifier = Modifier.size(48.dp),
             ) {
                 Icon(
-                    imageVector = CustomMaterialSymbols.Rounded.Back,
+                    imageVector = MaterialSymbols.AutoMirroredRounded.ArrowBack,
                     contentDescription = stringResource(MR.strings.action_bar_up_description),
                     modifier = Modifier.size(24.dp),
                     tint = palette.texto,
@@ -147,7 +147,7 @@ fun ReaderTopBar(
                     .size(40.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(if (bookmarked) palette.coralActivo else Color.Transparent)
-                    .border(1.dp, palette.acento, RoundedCornerShape(10.dp)),
+                    .border(1.dp, if (bookmarked) palette.coralActivo else palette.borde, RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 IconButton(
@@ -156,9 +156,9 @@ fun ReaderTopBar(
                 ) {
                     Icon(
                         imageVector = if (bookmarked) {
-                            CustomMaterialSymbols.Rounded.BookmarkFilled
+                            MaterialSymbols.RoundedFilled.Bookmark
                         } else {
-                            CustomMaterialSymbols.Rounded.Bookmark
+                            MaterialSymbols.Rounded.Bookmark
                         },
                         contentDescription = stringResource(
                             if (bookmarked) MR.strings.action_remove_bookmark else MR.strings.action_bookmark,
@@ -175,7 +175,7 @@ fun ReaderTopBar(
                     modifier = Modifier.size(48.dp),
                 ) {
                     Icon(
-                        imageVector = CustomMaterialSymbols.Rounded.MoreVert,
+                        imageVector = MaterialSymbols.Rounded.MoreVert,
                         contentDescription = "Menú",
                         modifier = Modifier.size(22.dp),
                         tint = palette.texto,

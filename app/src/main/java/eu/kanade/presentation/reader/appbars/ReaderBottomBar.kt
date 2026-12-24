@@ -10,17 +10,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import eu.kanade.tachiyomi.ui.reader.setting.ReaderOrientation
 import eu.kanade.tachiyomi.ui.reader.setting.ReadingMode
-import mihon.icons.custommaterialsymbols.CustomMaterialSymbols
-import mihon.icons.custommaterialsymbols.rounded.CropOff
-import mihon.icons.custommaterialsymbols.rounded.CropOn
-import mihon.icons.custommaterialsymbols.rounded.SettingsSliders
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.Crop
+import mihon.icons.materialsymbols.rounded.Settings
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.i18n.stringResource
 
@@ -52,7 +50,7 @@ fun ReaderBottomBar(
             Icon(
                 imageVector = readingMode.icon,
                 contentDescription = stringResource(MR.strings.viewer),
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
                 tint = palette.acento,
             )
         }
@@ -68,7 +66,7 @@ fun ReaderBottomBar(
             Icon(
                 imageVector = orientation.icon,
                 contentDescription = stringResource(MR.strings.rotation_type),
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
                 tint = palette.acento,
             )
         }
@@ -82,13 +80,9 @@ fun ReaderBottomBar(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = if (cropEnabled) {
-                    CustomMaterialSymbols.Rounded.CropOn
-                } else {
-                    CustomMaterialSymbols.Rounded.CropOff
-                },
+                imageVector = MaterialSymbols.Rounded.Crop,
                 contentDescription = stringResource(MR.strings.pref_crop_borders),
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
                 tint = if (cropEnabled) {
                     palette.coralActivo
                 } else {
@@ -115,9 +109,9 @@ fun ReaderBottomBar(
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = CustomMaterialSymbols.Rounded.SettingsSliders,
+                imageVector = MaterialSymbols.Rounded.Settings,
                 contentDescription = stringResource(MR.strings.action_settings),
-                modifier = Modifier.size(20.dp),
+                modifier = Modifier.size(22.dp),
                 tint = palette.acento,
             )
         }

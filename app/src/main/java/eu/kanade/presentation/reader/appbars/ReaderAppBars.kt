@@ -11,7 +11,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,14 +25,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
@@ -80,9 +76,6 @@ fun ReaderAppBars(
     onClickSettings: () -> Unit,
 ) {
     val palette = rememberVmhLectorPalette()
-    val backgroundColor = MaterialTheme.colorScheme
-        .surfaceColorAtElevation(3.dp)
-        .copy(alpha = if (isSystemInDarkTheme()) 0.9f else 0.95f)
 
     Column(modifier = Modifier.fillMaxHeight()) {
         AnimatedVisibility(
@@ -91,9 +84,7 @@ fun ReaderAppBars(
             exit = slideOutVertically(readerBarsSlideAnimationSpec) { -it } + fadeOut(readerBarsFadeAnimationSpec),
         ) {
             ReaderTopBar(
-                modifier = Modifier
-                    .background(backgroundColor)
-                    .clickable(onClick = onClickTopAppBar),
+                modifier = Modifier.clickable(onClick = onClickTopAppBar),
                 mangaTitle = mangaTitle,
                 chapterTitle = chapterTitle,
                 navigateUp = navigateUp,
@@ -164,10 +155,9 @@ fun ReaderAppBars(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(44.dp)
-                            .shadow(12.dp, progressShape, clip = false)
                             .clip(progressShape)
                             .background(palette.superficie)
-                            .border(1.dp, palette.acento, progressShape)
+                            .border(1.dp, palette.borde, progressShape)
                             .fileteLomo(radio = 22.dp, color = palette.acento),
                     ) {
                         ChapterNavigator(
@@ -189,10 +179,9 @@ fun ReaderAppBars(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp)
-                        .shadow(12.dp, actionsShape, clip = false)
                         .clip(actionsShape)
                         .background(palette.superficie)
-                        .border(1.dp, palette.acento, actionsShape)
+                        .border(1.dp, palette.borde, actionsShape)
                         .fileteLomo(radio = 28.dp, color = palette.acento),
                 ) {
                     ReaderBottomBar(

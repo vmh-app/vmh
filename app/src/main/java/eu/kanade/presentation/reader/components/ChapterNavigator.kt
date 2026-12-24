@@ -49,9 +49,9 @@ import androidx.compose.ui.unit.dp
 import eu.kanade.presentation.reader.appbars.VmhLectorPalette
 import eu.kanade.presentation.reader.appbars.rememberVmhLectorPalette
 import eu.kanade.presentation.util.isTabletUi
-import mihon.icons.custommaterialsymbols.CustomMaterialSymbols
-import mihon.icons.custommaterialsymbols.rounded.ChapterNext
-import mihon.icons.custommaterialsymbols.rounded.ChapterPrev
+import mihon.icons.materialsymbols.MaterialSymbols
+import mihon.icons.materialsymbols.rounded.SkipNext
+import mihon.icons.materialsymbols.rounded.SkipPrevious
 import tachiyomi.i18n.MR
 import tachiyomi.presentation.core.components.material.VmhVerticalSliderThumb
 import tachiyomi.presentation.core.components.material.VmhVerticalSliderTrack
@@ -173,11 +173,11 @@ fun HorizontalChapterNavigator(
                 modifier = Modifier.size(40.dp),
             ) {
                 Icon(
-                    imageVector = CustomMaterialSymbols.Rounded.ChapterPrev,
+                    imageVector = MaterialSymbols.Rounded.SkipPrevious,
                     contentDescription = stringResource(
                         if (isRtl) MR.strings.action_next_chapter else MR.strings.action_previous_chapter,
                     ),
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(22.dp),
                     tint = palette.acento.copy(
                         alpha = if (if (isRtl) enabledNext else enabledPrevious) 1f else 0.38f,
                     ),
@@ -239,11 +239,11 @@ fun HorizontalChapterNavigator(
                 modifier = Modifier.size(40.dp),
             ) {
                 Icon(
-                    imageVector = CustomMaterialSymbols.Rounded.ChapterNext,
+                    imageVector = MaterialSymbols.Rounded.SkipNext,
                     contentDescription = stringResource(
                         if (isRtl) MR.strings.action_previous_chapter else MR.strings.action_next_chapter,
                     ),
-                    modifier = Modifier.size(20.dp),
+                    modifier = Modifier.size(22.dp),
                     tint = palette.acento.copy(
                         alpha = if (if (isRtl) enabledPrevious else enabledNext) 1f else 0.38f,
                     ),
@@ -286,7 +286,7 @@ fun VerticalChapterNavigator(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         NavigatorArrow(
-            icon = CustomMaterialSymbols.Rounded.ChapterPrev,
+            icon = MaterialSymbols.Rounded.SkipPrevious,
             description = stringResource(MR.strings.action_previous_chapter),
             enabled = enabledPrevious,
             onClick = onPreviousChapter,
@@ -341,7 +341,7 @@ fun VerticalChapterNavigator(
         }
 
         NavigatorArrow(
-            icon = CustomMaterialSymbols.Rounded.ChapterNext,
+            icon = MaterialSymbols.Rounded.SkipNext,
             description = stringResource(MR.strings.action_next_chapter),
             enabled = enabledNext,
             onClick = onNextChapter,

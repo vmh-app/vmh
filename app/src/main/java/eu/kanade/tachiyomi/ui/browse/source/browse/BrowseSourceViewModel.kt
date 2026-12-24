@@ -191,6 +191,7 @@ class BrowseSourceViewModel(
     fun searchGenre(genreName: String) {
         val defaultFilters = source?.getFilterList() ?: return
         var genreExists = false
+        var matchedFilter: SourceModelFilter<*>? = null
 
         filter@ for (sourceFilter in defaultFilters) {
             if (sourceFilter is SourceModelFilter.Group<*>) {
@@ -202,6 +203,7 @@ class BrowseSourceViewModel(
                             else -> {}
                         }
                         genreExists = true
+                        matchedFilter = sourceFilter
                         break@filter
                     }
                 }
@@ -212,9 +214,14 @@ class BrowseSourceViewModel(
                 if (index != -1) {
                     sourceFilter.state = index
                     genreExists = true
+                    matchedFilter = sourceFilter
                     break
                 }
             }
+        }
+
+        if (genreExists) {
+            applyPopularitySort(defaultFilters, skipFilter = matchedFilter)
         }
 
         state.update {

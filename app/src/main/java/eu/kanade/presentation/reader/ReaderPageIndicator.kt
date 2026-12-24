@@ -4,9 +4,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import eu.kanade.presentation.reader.appbars.rememberVmhLectorPalette
 import kotlinx.coroutines.delay
 
 @Composable
@@ -29,6 +30,7 @@ fun ReaderPageIndicator(
 ) {
     if (currentPage <= 0 || totalPages <= 0) return
 
+    val palette = rememberVmhLectorPalette()
     var visible by remember { mutableStateOf(true) }
 
     LaunchedEffect(currentPage) {
@@ -46,24 +48,18 @@ fun ReaderPageIndicator(
             enter = fadeIn(animationSpec = androidx.compose.animation.core.tween(200)),
             exit = fadeOut(animationSpec = androidx.compose.animation.core.tween(200)),
         ) {
+            val pillShape = RoundedCornerShape(12.dp)
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(width = 52.dp, height = 24.dp)
-                    .background(
-                        color = MaterialTheme.colorScheme.primary,
-                        shape = RoundedCornerShape(
-                            topStart = 8.dp,
-                            topEnd = 8.dp,
-                            bottomStart = 0.dp,
-                            bottomEnd = 0.dp,
-                        ),
-                    ),
+                    .background(color = palette.superficie, shape = pillShape)
+                    .border(width = 1.dp, color = palette.borde, shape = pillShape)
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
                 Text(
                     text = "$currentPage / $totalPages",
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onPrimary,
+                    color = palette.texto,
                 )
             }
         }

@@ -47,6 +47,8 @@ data class VmhLectorPalette(
     val superficie: Color,
     /** Acento de marca. Filete vertical de la barra y color de acento de las capsulas. */
     val acento: Color,
+    /** Borde sutil de las capsulas translucidas y botones del lector. */
+    val borde: Color,
     /** Texto de alto contraste sobre [superficie]. */
     val texto: Color,
     /** Coral del estado activo (marcador). */
@@ -101,8 +103,9 @@ fun rememberVmhLectorPalette(): VmhLectorPalette {
     val isDark = colorScheme.background.luminance() < 0.5f
     return if (isDark) {
         VmhLectorPalette(
-            superficie = LomoAzul,
+            superficie = LomoAzul.copy(alpha = 0.72f),
             acento = LomoAzulClaro,
+            borde = LomoAzulClaro.copy(alpha = 0.50f),
             texto = TextoClaro,
             coralActivo = CoralActivo,
             iconoActivo = IconoActivo,
@@ -111,8 +114,9 @@ fun rememberVmhLectorPalette(): VmhLectorPalette {
         )
     } else {
         VmhLectorPalette(
-            superficie = colorScheme.surfaceContainer,
+            superficie = colorScheme.surfaceContainer.copy(alpha = 0.78f),
             acento = colorScheme.primary,
+            borde = colorScheme.outlineVariant.copy(alpha = 0.70f),
             texto = colorScheme.onSurface,
             coralActivo = CoralActivo,
             iconoActivo = colorScheme.onPrimary,
